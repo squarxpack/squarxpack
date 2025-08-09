@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SQUARX E-Ticaret</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+      background-color: #0d0d0d;
+      color: #e0e0e0;
+      flex-direction: column;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #1a001a;
+      padding: 10px 20px;
+      color: #b366ff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(179,102,255,0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 24px;
+    }
+    header .brand {
+      user-select: none;
+      color: #b366ff;
+      text-shadow:
+        0 0 5px #b366ff,
+        0 0 10px #b366ff,
+        0 0 20px #b366ff,
+        0 0 40px #7a1fff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 5px #b366ff,
+          0 0 10px #b366ff,
+          0 0 20px #b366ff,
+          0 0 40px #7a1fff;
+      }
+      to {
+        text-shadow:
+          0 0 10px #cc99ff,
+          0 0 20px #cc99ff,
+          0 0 30px #cc99ff,
+          0 0 50px #cc99ff;
+      }
+    }
+    header .discord-link {
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      fill: #b366ff;
+      transition: fill 0.3s ease;
+    }
+    header .discord-link:hover {
+      fill: #7a1fff;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      padding: 80px 20px 20px 20px;
+      gap: 20px;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: calc(100vh - 80px);
+    }
+    .products {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #1f001f;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 0 10px #6600cc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #b366ff;
+    }
+    .product-card img {
+      max-width: 100%;
+      height: 160px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      background-color: #330033;
+      padding: 5px;
+    }
+    .product-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #d1b3ff;
+      text-align: center;
+    }
+    .product-card p {
+      font-weight: bold;
+      margin: 0 0 15px 0;
+      color: #b399ff;
+    }
+    .product-card button {
+      padding: 10px 16px;
+      border: none;
+      background-color: #b366ff;
+      color: #0d0d0d;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      font-size: 16px;
+    }
+    .product-card button:hover {
+      background-color: #7a1fff;
+      color: #fff;
+    }
+    .cart {
+      flex: 1;
+      background: #1a001a;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px #6600cc;
+      display: flex;
+      flex-direction: column;
+      max-height: none; /* Önemli */
+      min-height: 300px; /* Minimum yükseklik */
+      overflow-y: auto;
+    }
+    .cart h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #b366ff;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #330033;
+      padding-bottom: 8px;
+      font-size: 16px;
+    }
+    .cart-item span {
+      flex: 1;
+    }
+    .cart-total {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #d1b3ff;
+    }
+    .clear-btn {
+      padding: 10px;
+      background-color: #7a1fff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      font-size: 16px;
+    }
+    .clear-btn:hover {
+      background-color: #b366ff;
+    }
+
+    /* Mobil için */
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+        padding: 100px 15px 20px 15px;
+      }
+      .products {
+        grid-template-columns: 1fr;
+      }
+      .cart {
+        max-height: none;
+        min-height: 300px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">SQUARX</div>
+  <a href="https://discord.gg/yourdiscord" target="_blank" aria-label="Discord" class="discord-link" title="Discord">
+    <svg viewBox="0 0 245 240" xmlns="http://www.w3.org/2000/svg" >
+      <path d="M104.4 92.9c-5.7 0-10.3 5-10.3 11.1s4.6 11.1 10.3 11.1c5.7 0 10.3-5 10.3-11.1s-4.6-11.1-10.3-11.1zm36.2 0c-5.7 0-10.3 5-10.3 11.1s4.6 11.1 10.3 11.1c5.7 0 10.3-5 10.3-11.1s-4.6-11.1-10.3-11.1z"/>
+      <path d="M189.5 20H55.5A35.5 35.5 0 0020 55.5v114.6a35.5 35.5 0 0035.5 35.5h90l-4.3-14.9 10.4 9.7 9.8 8.7 17.3 14V55.5A35.5 35.5 0 00189.5 20zM165 156.6s-15.1-18 14.1-33.6c0 0-13.2-6.9-26-9.4M68.7 134.8s19.1 22.8 54 21.3" fill="currentColor"/>
+    </svg>
+  </a>
+</header>
+
+<main>
+  <div class="products" id="products"></div>
+
+  <div class="cart">
+    <h2>Sepet</h2>
+    <div class="cart-items" id="cart-items">
+      Sepetiniz boş.
+    </div>
+    <div class="cart-total" id="cart-total">Toplam: 0 ₺</div>
+    <button class="clear-btn" id="clear-cart">Sepeti Temizle</button>
+  </div>
+</main>
+
+<script>
+  // Ürün verileri
+  const products = [
+    { id: 1, name: "SQUARX Priv Pack 1", price: 50, image: "https://via.placeholder.com/150/6600cc/fff?text=Priv+Pack+1" },
+    { id: 2, name: "SQUARX Pack", price: 75, image: "https://via.placeholder.com/150/6600cc/fff?text=Pack" }
+  ];
+
+  const productsContainer = document.getElementById("products");
+  const cartItemsContainer = document.getElementById("cart-items");
+  const cartTotalContainer = document.getElementById("cart-total");
+  const clearCartBtn = document.getElementById("clear-cart");
+
+  let cart = [];
+
+  // Ürünleri göster
+  function displayProducts() {
+    productsContainer.innerHTML = "";
+    products.forEach(product => {
+      const productCard = document.createElement("div");
+      productCard.className = "product-card";
+
+      productCard.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <h3>${product.name}</h3>
+        <p>${product.price} ₺</p>
+        <button data-id="${product.id}">Sepete Ekle</button>
+      `;
+
+      productsContainer.appendChild(productCard);
+    });
+  }
+
+  // Sepeti güncelle
+  function updateCart() {
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = "Sepetiniz boş.";
+      cartTotalContainer.textContent = "Toplam: 0 ₺";
+      return;
+    }
+    cartItemsContainer.innerHTML = "";
+
+    let total = 0;
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      const cartItem = document.createElement("div");
+      cartItem.className = "cart-item";
+      cartItem.innerHTML = `
+        <span>${item.name} x${item.quantity}</span>
+        <span>${item.price * item.quantity} ₺</span>
+      `;
+      cartItemsContainer.appendChild(cartItem);
+    });
+    cartTotalContainer.textContent = `Toplam: ${total} ₺`;
+  }
+
+  // Sepete ürün ekle
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const cartItem = cart.find(item => item.id === id);
+    if (cartItem) {
+      cartItem.quantity++;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+    updateCart();
+  }
+
+  // Sepeti temizle
+  clearCartBtn.addEventListener("click", () => {
+    cart = [];
+    updateCart();
+  });
+
+  // Butonlara event ata
+  productsContainer.addEventListener("click", (e) => {
+    if (e.target.tagName === "BUTTON") {
+      const id = parseInt(e.target.getAttribute("data-id"));
+      addToCart(id);
+    }
+  });
+
+  // Sayfa yüklendiğinde ürünleri göster ve sepeti güncelle
+  displayProducts();
+  updateCart();
+
+</script>
+
+</body>
+</html>
